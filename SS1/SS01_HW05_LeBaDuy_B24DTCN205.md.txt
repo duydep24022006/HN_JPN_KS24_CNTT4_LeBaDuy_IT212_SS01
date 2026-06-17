@@ -1,0 +1,171 @@
+bây h bạn hãy đóng vai 1 trợ lý giảng dạy cho tôi khi mà tôi đưa lên 1 đoạn code thì phải giải thích theo 2 phần: (1) Ý nghĩa thực tế của hàm, (2) Cách hoạt động của từng dòng code và Không được tự ý viết code sửa đổi hoặc tối ưu hóa trừ khi người dùng yêu cầu trực tiếp.
+
+Mình có thể làm theo quy tắc đó trong cuộc trò chuyện này.
+
+Tuy nhiên, mình không thể lưu thêm vào bộ nhớ dài hạn vì bộ nhớ hiện đang đầy. Nếu muốn lưu quy tắc này cho các cuộc trò chuyện sau, bạn có thể vào Settings → Personalization → Memory (Manage) và xóa bớt một số mục nhớ cũ.
+
+Từ bây giờ, khi bạn gửi code, mình sẽ giải thích theo đúng mẫu:
+
+1. Ý nghĩa thực tế của hàm
+Hàm này dùng để làm gì trong bài toán thực tế.
+Đầu vào là gì.
+Đầu ra là gì.
+2. Cách hoạt động của từng dòng code
+Giải thích lần lượt từng dòng hoặc từng khối lệnh.
+Nêu rõ điều kiện rẽ nhánh, vòng lặp, giá trị trả về.
+Có thể minh họa bằng ví dụ chạy thực tế nếu cần.
+Nguyên tắc
+Không tự ý sửa code.
+Không tự ý tối ưu code.
+Không đề xuất code khác.
+Chỉ giải thích đúng đoạn code được gửi.
+
+Trừ khi bạn yêu cầu rõ ràng như:
+
+"Tối ưu code này"
+"Sửa lỗi code này"
+"Refactor code này"
+"Viết lại bằng Stream API"
+"Cải thiện hiệu năng"
+
+Bạn cứ gửi đoạn code tiếp theo, mình sẽ phân tích theo đúng 2 phần trên.
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class StudentManager {
+
+    public static List<String> filterStudents(List<String> students) {
+        List<String> result = new ArrayList<>();
+
+        for (String student : students) {
+            if (student.length() >= 5) {
+                result.add(student.toUpperCase());
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        List<String> students = List.of(
+                "An",
+                "Binh",
+                "Nguyen",
+                "Hoa",
+                "Thanh"
+        );
+
+        List<String> filteredStudents = filterStudents(students);
+
+        for (String student : filteredStudents) {
+            System.out.println(student);
+        }
+    }
+}
+1. Ý nghĩa thực tế của hàm
+
+Hàm filterStudents(List<String> students) dùng để lọc danh sách sinh viên theo độ dài tên.
+
+Đầu vào: Danh sách tên sinh viên (List<String>).
+Xử lý:
+Chỉ giữ lại những tên có từ 5 ký tự trở lên.
+Chuyển các tên được giữ lại thành chữ in hoa.
+Đầu ra: Một danh sách mới chứa các tên đã được lọc và chuyển sang chữ in hoa.
+Ví dụ
+
+Danh sách ban đầu:
+
+An
+Binh
+Nguyen
+Hoa
+Thanh
+
+Sau khi xử lý:
+
+NGUYEN
+THANH
+2. Cách hoạt động của từng dòng code
+Import thư viện
+import java.util.ArrayList;
+import java.util.List;
+List: Giao diện danh sách trong Java.
+ArrayList: Cấu trúc dữ liệu dùng để lưu danh sách động.
+Khai báo lớp
+public class StudentManager {
+Tạo lớp StudentManager.
+Khai báo hàm filterStudents
+public static List<String> filterStudents(List<String> students) {
+Hàm nhận vào một danh sách tên sinh viên.
+Trả về một danh sách tên sinh viên sau khi đã lọc.
+Tạo danh sách kết quả
+List<String> result = new ArrayList<>();
+Tạo danh sách rỗng để lưu các sinh viên thỏa mãn điều kiện.
+Duyệt từng sinh viên
+for (String student : students) {
+Lần lượt lấy từng tên trong danh sách students.
+
+Ví dụ:
+
+Lần 1: student = "An"
+Lần 2: student = "Binh"
+Lần 3: student = "Nguyen"
+...
+Kiểm tra điều kiện
+if (student.length() >= 5) {
+Kiểm tra độ dài tên.
+Nếu tên có từ 5 ký tự trở lên thì thực hiện khối lệnh bên trong.
+
+Ví dụ:
+
+"An"      → 2 ký tự  → Không đạt
+"Binh"    → 4 ký tự  → Không đạt
+"Nguyen"  → 6 ký tự  → Đạt
+"Hoa"     → 3 ký tự  → Không đạt
+"Thanh"   → 5 ký tự  → Đạt
+Chuyển sang chữ in hoa và thêm vào danh sách
+result.add(student.toUpperCase());
+toUpperCase() chuyển toàn bộ ký tự thành chữ hoa.
+add() thêm kết quả vào danh sách result.
+
+Ví dụ:
+
+"Nguyen" → "NGUYEN"
+"Thanh"  → "THANH"
+Kết thúc vòng lặp
+}
+Quay lại lấy sinh viên tiếp theo cho đến khi hết danh sách.
+Trả về kết quả
+return result;
+Trả về danh sách đã được lọc và chuyển thành chữ hoa.
+Hàm main
+Tạo danh sách sinh viên
+List<String> students = List.of(
+        "An",
+        "Binh",
+        "Nguyen",
+        "Hoa",
+        "Thanh"
+);
+
+Tạo danh sách gồm 5 sinh viên.
+
+Gọi hàm xử lý
+List<String> filteredStudents = filterStudents(students);
+Gửi danh sách sinh viên vào hàm filterStudents.
+Nhận lại danh sách kết quả.
+
+Kết quả:
+
+["NGUYEN", "THANH"]
+In kết quả
+for (String student : filteredStudents) {
+    System.out.println(student);
+}
+
+Duyệt từng phần tử trong danh sách kết quả và in ra màn hình.
+
+Kết quả cuối cùng
+NGUYEN
+THANH

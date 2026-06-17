@@ -1,0 +1,42 @@
+Đáp án: Prompt 2
+
+Lý do chọn:
+
+Prompt 2 có mục tiêu rõ ràng (chuyển sang Stream API) và ràng buộc cụ thể (code ngắn gọn, dễ bảo trì, giải thích lý do tối ưu).
+AI sẽ tạo kết quả chính xác và đúng mong muốn hơn.
+
+Vì sao Prompt 1 chưa tốt?
+
+Quá chung chung với yêu cầu "chạy nhanh hơn".
+Không nói rõ muốn tối ưu theo hướng nào nên AI dễ đưa ra nhiều cách khác nhau.
+Kết quả nếu dùng Prompt 1
+import java.util.List;
+
+public class NumberFinder {
+
+    public static boolean hasLargeNumber(List<Integer> numbers) {
+        for (Integer number : numbers) {
+            if (number > 100) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+}
+
+Ý tưởng: Giữ vòng lặp nhưng dùng enhanced for để code gọn hơn.
+
+Kết quả nếu dùng Prompt 2
+import java.util.List;
+
+public class NumberFinder {
+
+    public static boolean hasLargeNumber(List<Integer> numbers) {
+        return numbers.stream()
+                      .anyMatch(number -> number > 100);
+    }
+
+}
+
+Ý tưởng: Dùng Stream API với anyMatch() để kiểm tra có phần tử nào lớn hơn 100 hay không, code ngắn gọn và dễ bảo trì hơn.

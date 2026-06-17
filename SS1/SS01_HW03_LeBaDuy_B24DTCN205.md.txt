@@ -1,0 +1,19 @@
+public class TaxCalculator { public static double calculateVAT(double amount) { return amount * 0.1; } } Tôi cần bạn chỉnh tối ưu đoạn code này để tránh bnos bị dính số âm các kiểu ngắn gọn giải thích ko lan man 
+Code tối ưu
+public class TaxCalculator {
+
+    public static double calculateVAT(double amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount không được âm");
+        }
+        return amount * 0.1;
+    }
+
+}
+Giải thích ngắn gọn
+Kiểm tra amount < 0 để ngăn giá trị âm.
+Nếu âm, ném ra lỗi IllegalArgumentException.
+Nếu hợp lệ, tính VAT bằng amount * 0.1 (10%).
+Ví dụ
+calculateVAT(1000) → 100.0
+calculateVAT(-100) → Báo lỗi "Amount không được âm"

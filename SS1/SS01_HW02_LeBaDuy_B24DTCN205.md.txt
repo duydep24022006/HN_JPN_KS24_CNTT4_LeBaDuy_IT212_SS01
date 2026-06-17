@@ -1,0 +1,33 @@
+public class MemberCheck {
+
+    public static String checkLevel(int points) {
+
+        if (points >= 1000) {
+
+            return "VIP";
+
+        }
+
+        return "Standard";
+
+    }
+
+}
+Tôi cần bạn giải thichs đoạn code này giải thích ngắn gọn, rõ ràng các điều kiện rẽ nhánh và ý nghĩa đầu ra của hàm trên. 
+
+Hàm checkLevel(int points) dùng để xác định cấp độ thành viên dựa trên số điểm (points) nhận vào.
+
+Điều kiện rẽ nhánh
+if (points >= 1000)
+Nếu số điểm lớn hơn hoặc bằng 1000 → trả về "VIP".
+return "Standard";
+Nếu số điểm nhỏ hơn 1000 → trả về "Standard".
+Ý nghĩa đầu ra
+"VIP": Thành viên đạt từ 1000 điểm trở lên.
+"Standard": Thành viên có dưới 1000 điểm.
+Ví dụ
+checkLevel(1200); // VIP
+checkLevel(1000); // VIP
+checkLevel(999);  // Standard
+
+Tóm lại: Hàm kiểm tra số điểm của thành viên. Nếu điểm ≥ 1000 thì là VIP, ngược lại là Standard.
